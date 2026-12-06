@@ -8,7 +8,7 @@
 
 GUI_IMPLEMENT_FRAME_DYNAMIC_CREATE_SELF( ChangeSkinWindow )
 ChangeSkinWindow::ChangeSkinWindow( GuiFrameWindow* parent )
-: GuiFrameWindow( parent )
+: GuiFrameWindow( parent, GuiFrameWindow::Minimize)
 , m_currentIndex( 0 )
 {
 	for ( int i = 0; i < SkinImageCount; i++ )

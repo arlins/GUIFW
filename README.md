@@ -1,45 +1,41 @@
-## GUIFW是什么
+## 🎨 What is GUIFW
 
-GUIFW是一个基于GDI+的DirectUI皮肤引擎，基于这个皮肤引擎，你可以定制开发windows平台上软件的UI
+GUIFW is a lightweight DirectUI (windowless/logical-widget) UI framework for Windows, designed to help developers build custom skins and modern user interfaces for Windows desktop applications.
 
-GUIFW只实现了基本框架，目前还很粗糙，存在性能以及控件支持不完善等问题，因为采用GDI+，性能会低一些，主流的皮肤引擎，例如Qt和DuiLib都是基于GDI绘制，如果真正要投入到项目当中使用，需要将GDI+改成GDI。
+Unlike traditional HWND-heavy control hierarchies, GUIFW renders UI elements logically within a host window, making custom skinning, flexible layouts, and visual styling much easier to maintain. Based on its `core` foundation, you can extend custom widgets, dialogs, and XML-driven layouts into a complete UI and skinning library.
 
-因为精力有限，笔者并不打算继续维护GUIFW，如果需要使用该框架请自行做相应的支持，如果有疑问可以提Issues给我
+<img src="support-files/1.png" width="400"/>
+<img src="support-files/2.png" width="400"/>
+<img src="support-files/3.png" width="400"/>
+<img src="support-files/4.png" width="400"/>
 
-基于目前GUIFW的现状，个人建议是在实现安装包的时候使用GUIFW，如果需要在项目当中使用皮肤引擎，笔者强烈建议基于Qt写一套皮肤引擎，基于Qt笔者也写了一套皮肤引擎，但由于某些原因，该皮肤引擎不能开源，如果你实现皮肤引擎遇到问题，也欢迎提Issues给我。
+## 🏗️ Architecture Overview
 
-<img src="https://github.com/arlins/GUIFW/blob/master/support-files/1.png" alt="支付宝扫码" width="400" height="400"/>
-<img src="https://github.com/arlins/GUIFW/blob/master/support-files/4.png" alt="支付宝扫码" width="400" height="400"/>
+The diagram below illustrates the GUIFW architecture. At the foundation is the `core` module, which provides essential infrastructure for upper layers and external callers. Built on top of `core`, various widgets, dialogs, and features can be extended into a full-featured skinning library[cite: 7].
 
-## 框架简介
+<img src="support-files/5.png" height="360" />
 
-下图是GUIFW的框架图，其中底层是core模块，用于为上层和外部提供最基本的支持，基于core模块可以扩展各种各样的控件，对话框等，最终形成一个完整的皮肤库
+1. **`xmlui`**: Implements dynamic UI creation (e.g., loading interface definitions from XML).
+2. **`layout`**: Handles logical layout arrangement for all `GuiWidget` elements inside a `GuiFrameWindow`, supporting `HBox` (horizontal) and `VBox` (vertical) layouts.
+3. **`application`**: Serves as the main entry point of the program; all messages pass through it and are dispatched to the corresponding windows.
+4. **`skinmanager`**: Manages theme/skin switching and broadcasts skin-change notifications.
+5. **`window`**: The base class for all windows (`GuiFrameWindow`), which manages `GuiWidget` instances and coordinates rendering and event dispatching.
+6. **`widget`**: The basic visual/logical building block inside a window (`GuiWidget`). A window consists of multiple widgets, all controls inherit from it, and the UI hierarchy forms a tree of widget nodes.
+7. **`painter`**: Associated with each window. During rendering, the window's painter is passed to widgets in the dirty/invalidated region. GUIFW uses GDI+ as its drawing engine—conceptually wrapping drawing operations onto a window-related bitmap so all widgets draw onto that bitmap and compose the final window image.
+8. **`eventdispatcher`**: Dispatches events in two stages: from `application` to windows, and from windows to target `widget` instances.
 
-![](https://github.com/arlins/GUIFW/blob/master/support-files/5.png)
+## 🛠️ Build Instructions
 
-1: xmlui主要实现了动态创建功能
+1. Clone the repository.
+2. Run `./make.bat`.
+3. Open `./build/guifwapp.sln` and build/debug.
 
-2: layout实现了对GuiFrameWindow里面所有的GuiWidget的逻辑排版，支持HBox和VBox
+>Note: Set `app` as the startup project. Visual Studio 2008 or later is required.
 
-3: application是整个程序的入口，程序所有消息都经过这里，再派发给相应的窗口
-
-4: skinmanager实现换肤功能以及换肤广播工作
-
-5: window是所有窗口的基类，也即GuiFrameWindow，GuiframeWindow管理着所有的GuiWidget，负责将绘制以及事件派发给相应的GuiWidget等工作
-
-6: widget是每个窗口里面最基本的元素，也即GuiWidget，一个窗口的界面由若干个widget组成，所有的控件都由它派生，整个界面数据结构是由一颗每个节点是widget组成的树。
-
-7: painter跟窗口有关，每个窗口都有一个painter，在需要绘制的时候将painter传给需要重绘区域里面的所有widget，GUIFW里面采用的绘图引擎是gdi+。实际上painter就是封装了对一个窗口相关的Bitmap的绘图操作，所有的widget都在这张bitmap上面画图，最终绘制出来一个窗口就是一张图。
-
-8: eventdispatcher是事件派发者，包括application将事件派发给所有的窗口以及窗口派发事件给需要响应的widget两部分
-
-## 详细了解
+## 📖 Learn More
 
 http://blog.csdn.net/sllins/article/details/38354493
 
-## 如何编译
+## 📜 License
 
-clone工程之后直接打开`guifw.sln`编译即可，注意启动工程需要设置为 `app`
-
-需要使用VS2008或者更高版本编译
-
+[MIT](LICENSE)
