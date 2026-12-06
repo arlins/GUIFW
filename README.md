@@ -5,8 +5,6 @@ GUIFW is a lightweight DirectUI (windowless/logical-widget) UI framework for Win
 Unlike traditional HWND-heavy control hierarchies, GUIFW renders UI elements logically within a host window, making custom skinning, flexible layouts, and visual styling much easier to maintain. Based on its `core` foundation, you can extend custom widgets, dialogs, and XML-driven layouts into a complete UI and skinning library.
 
 <img src="support-files/1.png" width="400"/>
-<img src="support-files/2.png" width="400"/>
-<img src="support-files/3.png" width="400"/>
 <img src="support-files/4.png" width="400"/>
 
 ## 🏗️ Architecture Overview
