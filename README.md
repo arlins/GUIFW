@@ -11,7 +11,7 @@ Unlike traditional HWND-heavy control hierarchies, GUIFW renders UI elements log
 
 The diagram below illustrates the GUIFW architecture. At the foundation is the `core` module, which provides essential infrastructure for upper layers and external callers. Built on top of `core`, various widgets, dialogs, and features can be extended into a full-featured skinning library[cite: 7].
 
-<img src="support-files/5.png" height="360" />
+<img src="support-files/5.png" height="300" />
 
 1. **`xmlui`**: Implements dynamic UI creation (e.g., loading interface definitions from XML).
 2. **`layout`**: Handles logical layout arrangement for all `GuiWidget` elements inside a `GuiFrameWindow`, supporting `HBox` (horizontal) and `VBox` (vertical) layouts.
